@@ -1,0 +1,96 @@
+/* Gaya dalam aplikasi (Playbackspeed dan Asset Permission): datar, serif, tanpa glow. Dimuat paling akhir. */
+:root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --bg:#16181d;--fg:#ecebe6;--mut:#a9acb2;--dim:#7d8189;--line:#33373f;--acc:#62d394;--acc-line:#3c6a52;--acc-text:#62d394;--panel:#1b1e24;--panel2:#12141a;--on:#0a1a11;--hi:#f1c84b}
+:root[data-theme="light"]{--bg:#f6f6f2;--fg:#17191c;--mut:#555a62;--dim:#7a7f86;--line:#d8dad4;--acc:#17804a;--acc-line:#a9c9b6;--acc-text:#17804a;--panel:#ffffff;--panel2:#f0f1ec;--on:#ffffff;background:#f6f6f2}
+html{background:var(--bg);scrollbar-color:var(--line) var(--bg)}
+html::before,body::before{display:none!important}
+body.s-app{background:var(--bg)}
+:root[data-theme="light"] body.s-app{background:var(--bg)}
+
+/* kepala */
+#app .logo{width:52px;box-shadow:none;filter:none;border-radius:20%}
+#app .brand{display:block;background:none;filter:none;-webkit-text-fill-color:currentColor;color:var(--fg);font:700 clamp(1.5rem,5vw,2.2rem)/1.05 var(--serif);letter-spacing:0}
+#app .eq{display:none}
+#app h1{display:block;margin:4px 0 0;font:500 .95rem var(--sans);letter-spacing:0;color:var(--mut)}
+#app h1::after{content:none}
+#app .lede{color:var(--mut);max-width:60ch}
+#app .tags{gap:4px 18px}
+#app .tags li{border:0;background:none;padding:0;border-radius:0;font:500 .85rem var(--sans);letter-spacing:0;color:var(--mut)}
+#app .tags li::before{width:8px;height:2px;border-radius:0;background:var(--acc);box-shadow:none;vertical-align:.3em}
+
+/* tab */
+#app .tabs{gap:0;margin:18px 0 0;border-bottom:1px solid var(--line)}
+#app .tabs .chip{flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:10px 18px;min-height:44px;font:600 .95rem var(--sans);color:var(--mut);box-shadow:none}
+#app .tabs .chip:hover{color:var(--fg);border-bottom-color:var(--line)}
+#app .tabs .chip[aria-pressed="true"]{background:none;color:var(--fg);border-bottom-color:var(--acc);box-shadow:none}
+
+/* kotak langkah */
+#app .step{border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:none;animation:none}
+#app .step::before{display:none}
+#app .step:hover{box-shadow:none}
+#app .step-head h2{font:700 1.2rem/1.2 var(--serif);letter-spacing:0;text-transform:none}
+#app .idx{border:1px solid var(--dim);border-radius:6px;color:var(--mut);box-shadow:none;font:600 .78rem var(--sans)}
+#app .label{text-transform:none;letter-spacing:0;font-size:.84rem;font-weight:600;color:var(--mut)}
+#app .note,#app .info{color:var(--mut)}
+
+/* angka kecepatan (kotak Roblox tetap gelap seperti panel Properties) */
+#app .cell{background:var(--panel2);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+#app .cell:not(.rbx) .big{color:var(--acc);text-shadow:none}
+#app .cell .label,#app .cell .sub{letter-spacing:0;text-transform:none}
+#app .cell.rbx{background:#0c0e11;border-color:#2a2e35;box-shadow:none;color:#f1f1ee}
+#app .cell.rbx .label,#app .cell.rbx .sub{color:#a9acb2}
+#app .cell.rbx .big{color:var(--hi);text-shadow:none}
+
+/* chip, tombol, isian */
+#app .chip,#app .btn,#app select,#app .num{border-radius:8px;background:var(--bg);color:var(--fg);border-color:var(--line);box-shadow:none;letter-spacing:0;text-transform:none}
+#app .chip{font-family:var(--sans);font-variant-numeric:tabular-nums}
+#app .num{font-family:var(--mono)}
+#app .chip:hover,#app .btn:hover:not(:disabled){border-color:var(--fg);background:var(--bg)}
+#app .chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg);box-shadow:none}
+#app .num:focus,#app select:focus{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-line)}
+#app .btn{font-weight:600}
+#app .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on);border-radius:8px;padding:10px 22px;font-weight:600;box-shadow:none;transform:none}
+#app .btn.primary:hover:not(:disabled){background:var(--fg);border-color:var(--fg);color:var(--bg);box-shadow:none;transform:none}
+#app .btn.primary:disabled{background:var(--panel2);border-color:var(--line);color:var(--dim);opacity:1}
+#themebtn{background:transparent!important}
+#app pre{background:var(--panel2);color:var(--fg);border-color:var(--line);border-radius:8px}
+#app .drop{background:transparent;border:1.5px dashed var(--dim);border-radius:8px}
+#app .drop:hover,#app .drop.over,#app .drop:focus-within{border-color:var(--fg);background:var(--panel2)}
+#app .drop strong{letter-spacing:0;text-transform:none}
+#app .permta{background:var(--bg);color:var(--fg)}
+
+/* slider */
+#app .slider::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--acc) var(--p,50%),var(--line) var(--p,50%));box-shadow:none}
+#app .slider::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;background:var(--bg);border:3px solid var(--acc);box-shadow:none}
+#app .slider::-moz-range-track{height:6px;background:var(--line)}
+#app .slider::-moz-range-progress{height:6px;background:var(--acc)}
+#app .slider::-moz-range-thumb{width:14px;height:14px;background:var(--bg);border:3px solid var(--acc);box-shadow:none}
+
+/* gelombang: panel gelap di dua tema */
+#app .wave{background:#0c0e11;border:1px solid #2a2e35;border-radius:8px;filter:none}
+#app audio{border-radius:8px}
+#app .ph{background:transparent;border:1.5px dashed var(--dim);border-radius:8px}
+#app .ph b{color:var(--fg);letter-spacing:0}
+#app .ph .logo{opacity:.7}
+
+/* akun dan riwayat */
+#app .av{background:var(--panel2);border-color:var(--line)}
+#app .arow,#app .vchip{border-radius:8px;background:var(--panel2);border-color:var(--line)}
+#app .hrow{background:var(--panel2);border-radius:8px}
+#app .hid,#app .hcopy{color:var(--acc-text)}
+#app .hcopy{border-color:var(--line);border-radius:6px}
+#app .hbadge{border-radius:6px}
+#app .pick.need select{border-color:var(--hi);box-shadow:0 0 0 2px rgba(241,200,75,.3)}
+#app .vchip{background:var(--panel2)}
+#app .plog .pl{color:var(--acc-text)}
+#app .plog .pl.err{color:#ff7b7b}
+:root[data-theme="light"] #app .plog .pl.err{color:#c62828}
+#app .status.err{color:#ff7b7b}
+:root[data-theme="light"] #app .status.err{color:#c62828}
+
+/* footer */
+#app .foot{justify-items:start;text-align:left;border-top:1px solid var(--line);margin-top:10px}
+#app .foot .copy{color:var(--mut);letter-spacing:0;font-weight:500;display:flex;align-items:center;gap:10px}
+#app .foot .logo.sm{box-shadow:none;margin:0}
+#app .foot-note{color:var(--dim)}
+#app .foot .logo.sm,#app .foot .logo{width:26px;border-radius:7px}
